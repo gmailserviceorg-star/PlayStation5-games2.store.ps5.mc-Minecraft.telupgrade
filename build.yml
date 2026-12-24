@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  ps5:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Unzip the PS5 source
+        run: unzip -o ps5mod.zip -d ps5build
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+      - name: PS5 mod
+        run: gradle -p ps5build build --stacktrace
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ps5-jar
+          path: ps5build/build/libs/
